@@ -56,7 +56,7 @@ Status: ${statusLine()} Checked ${p.checkedAt}: ${p.live} of ${p.total} claims v
 ${c ? KN.map(([k, n]) => `- ${n}: ${c[k]}`).join('\n') : '- Contracts: not deployed yet. Source: ' + ORIGIN + '/contracts/Vigiles.sol'}
 - Chain: Robinhood Chain, ID ${CHAIN_ID}. Stocks: ${MARKETS.map((m) => `${m.symbol} (collar ${m.collarBps / 100}%)`).join(', ')}.
 - Custody: while a trade is open the desk contract holds the two margins in USDG. No owner function can move them. Offers do not lock tokens.
-- Fees: desk fee 0.10%, cap 0.30%. Desk fees are split by contract: 70% to VIGIL on watch, 30% buys VIGIL and burns it.
+- Fees: desk fee ${feePct()}, cap 0.30%. Desk fees are split by contract: 70% to VIGIL on watch, 30% buys VIGIL and burns it.
 - The creator fee of VIGIL trades on Pons goes to the team's wallet in ETH. No contract splits it and nothing is promised about it.
 - Owner powers: list another stock with its feeds, pause new trades in one, set the fee up to the cap, hand the role to another wallet (which has to accept it). The same wallet launches the token and chooses when the Pyre burns.
 - Run by our server: the website, the price display and an optional helper that settles trades. Anyone can settle a trade directly on the contract.
@@ -69,8 +69,10 @@ ${u ? 'Code: ' + u + '\n' : ''}`;
 }
 
 /** Writes the same facts into the static pages between <!--live:x--> marks, so the HTML itself never claims something that isn't true yet. */
+let feeBps = 10; const feePct = () => (feeBps / 100).toFixed(2) + '%';
 export function stamp() {
+  if (addresses()) at(addresses().desk, ART.VigilesDesk.abi).feeBps().then((f) => { feeBps = Number(f); }).catch(() => {});
   if (!process.env.SITE_DIR) return; const c = addresses(), ca = readJson('token.json', { ca: '' }).ca, u = repo(), a = (x) => `<a href="${EX}/address/${x}" rel="noopener"><code>${x}</code></a>`, later = 'Posted at launch';
-  const V = { status: `<a class="txt" href="/proof">${statusLine()} See the proof.</a>`, ca: ca ? `CA: ${short(ca)}` : 'CA: at launch', code: u ? `<a href="${u}" rel="noopener">GitHub</a>` : '', addr: [['Network', 'Robinhood Chain, chain ID 4663'], ['$VIGIL', ca ? a(ca) : later], ['Desk', c ? a(c.desk) : later], ['Watch House', c ? a(c.watch) : later], ['Pyre', c ? a(c.pyre) : later], ['NYSE clock', c ? a(c.clock) : later], ['USDG', a(USDG)]].map(([x, y]) => `<tr><td>${x}</td><td>${y}</td></tr>`).join('') };
+  const V = { fee: feePct(), status: `<a class="txt" href="/proof">${statusLine()} See the proof.</a>`, ca: ca ? `CA: ${short(ca)}` : 'CA: at launch', code: u ? `<a href="${u}" rel="noopener">GitHub</a>` : '', addr: [['Network', 'Robinhood Chain, chain ID 4663'], ['$VIGIL', ca ? a(ca) : later], ['Desk', c ? a(c.desk) : later], ['Watch House', c ? a(c.watch) : later], ['Pyre', c ? a(c.pyre) : later], ['NYSE clock', c ? a(c.clock) : later], ['USDG', a(USDG)]].map(([x, y]) => `<tr><td>${x}</td><td>${y}</td></tr>`).join('') };
   for (const f of ['index.html', 'desk.html', 'docs.html']) try { const p = path.join(SITE, f), s = fs.readFileSync(p, 'utf8'), n = s.replace(/<!--live:(\w+)-->[\s\S]*?<!--\/live-->/g, (m, k) => (k in V ? `<!--live:${k}-->${V[k]}<!--/live-->` : m)); if (n !== s) { fs.writeFileSync(p + '.tmp', n); fs.chmodSync(p + '.tmp', 0o644); fs.renameSync(p + '.tmp', p); } } catch (e) { console.error('[stamp]', f, e.message); }
 }
