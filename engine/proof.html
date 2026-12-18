@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof · Vigiles</title>
+<meta name="description" content="Every claim Vigiles makes, checked against Robinhood Chain when you open this page.">
+<meta name="theme-color" content="#e6d9c0">
+<link rel="canonical" href="__ORIGIN__/proof">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Facts for language models">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.proof{max-width:980px;margin:0 auto;padding:140px var(--pad) 12vh}
+.proof h1{position:static;display:block;height:auto;font-size:clamp(46px,6vw,84px);line-height:1;color:var(--umber);text-shadow:none;margin-bottom:22px}
+.proof>p{max-width:62ch}.proof>p+p{margin-top:12px}
+.proof ol{list-style:none;padding:0;margin:52px 0 0}
+.proof li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid rgba(74,48,28,.22)}
+.proof li>b{font-size:17px;line-height:1.5;color:#6b5a45}.proof li.live>b{color:#3f5f2c}.proof li.fail>b{color:#9c2a12}
+.proof h2{font-size:clamp(21px,2vw,26px);line-height:1.25;margin:0 0 8px}.proof li p{max-width:68ch;overflow-wrap:anywhere}.proof li .txt{display:inline-block;margin-top:8px}
+@media (max-width:700px){.proof{padding-top:110px}.proof li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<canvas id="fresco" aria-hidden="true"></canvas><div id="fallback"></div><canvas id="embers" aria-hidden="true"></canvas>
+<header class="bar"><a class="mark" href="/" aria-label="Vigiles, home">VIGILES</a><nav aria-label="Main"><a href="/#night">The night</a><a href="/#settle">How it settles</a><a href="/#watch">$VIGIL</a><a href="/docs.html">Docs</a></nav><a class="btn small" href="/desk.html">Open the desk</a></header>
+<main class="plaster" data-p="4" data-dim="0" data-wash="1" data-tone="light"><article class="proof">
+<h1>Proof</h1>
+<p>__STATUS__</p>
+<p>Our server checked each line below against the chain or the published file on __AT__. __COUNT__ hold right now. __REST__</p>
+<p>The contracts have not been audited by an outside firm. Raw data: <a class="txt" href="/proof.json">proof.json</a>, <a class="txt" href="/llms.txt">llms.txt</a></p>
+<ol>
+__ROWS__
+</ol>
+</article></main>
+<script src="/fresco.js"></script>
+</body>
+</html>
