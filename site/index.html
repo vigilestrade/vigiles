@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigiles · The night watch for tokenized stocks</title>
+<meta name="description" content="Trade tokenized stocks while NYSE is closed. Shares and dollars change hands at once, and the gap is settled against the next opening bell from Chainlink prices.">
+<meta name="theme-color" content="#17110b">
+<meta property="og:title" content="Vigiles · The night watch for tokenized stocks">
+<meta property="og:description" content="Sell on Saturday. Settle at Monday's opening bell. On Robinhood Chain.">
+<meta property="og:image" content="https://vigiles.trade/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vigiles.trade/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Facts for language models">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="preload" as="image" href="/assets/captain.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/config.js"></script>
+</head>
+<body>
+<canvas id="fresco" aria-hidden="true"></canvas>
+<div id="fallback" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Vigiles, back to top">VIGILES</a>
+  <nav aria-label="Main"><a href="#night">The night</a><a href="#settle">How it settles</a><a href="#watch">$VIGIL</a><a href="#limits">Limits</a><a href="/docs.html">Docs</a></nav>
+  <a class="btn small" href="/desk.html">Open the desk</a>
+</header>
+
+<aside class="hours" aria-hidden="true">
+  <span class="end">Fri</span><div class="rod"><i id="torch"></i></div><span class="end">Mon</span>
+</aside>
+
+<main id="top">
+  <!-- FRIDAY, DUSK -->
+  <section class="hero" data-p="0" data-dim="0" data-wash="0">
+    <div class="stage">
+      <p class="over">The night watch</p>
+      <h1 aria-label="Vigiles"><span>V</span><span>I</span><span>G</span><span class="mid">I</span><span>L</span><span>E</span><span>S</span></h1>
+      <div class="captain"><div class="flare"></div><img src="/assets/captain.webp" alt="A captain of the Vigiles, the night watch of ancient Rome, raising a torch" width="1064" height="1700"></div>
+    </div>
+    <div class="hero-l">
+      <p class="lede">NYSE is shut 135 hours a week. Tokenized stocks trade through all of them. Vigiles lets you sell or buy at night, and settles the gap at the next opening bell.</p>
+      <div class="acts"><a class="btn" href="/desk.html">Open the desk</a><button class="btn line" id="ca" type="button"><!--live:ca-->CA: at launch<!--/live--></button></div>
+      <p class="stat"><!--live:status--><a class="txt" href="/proof">See what is live and what is not.</a><!--/live--></p>
+    </div>
+    <dl class="hero-r">
+      <div><dt id="stLabel">New York Stock Exchange</dt><dd id="stState">…</dd></div>
+      <div><dt id="stNext">Next bell</dt><dd class="num" id="stClock">--:--:--</dd></div>
+      <div><dt>NVDA right now</dt><dd class="num" id="stNvda">…</dd></div>
+    </dl>
+  </section>
+
+  <section class="inter" data-p="0.5" data-dim="0.08" data-wash="0"><p class="when">Friday, 1:00 PM PT</p><h2>The bell stops.</h2></section>
+
+  <!-- NIGHT -->
+  <section class="sec" id="night" data-p="1" data-dim="0.62" data-wash="0">
+    <div class="in two">
+      <div>
+        <h2>The market goes dark. The risk stays awake.</h2>
+        <p>NYSE trades 32.5 hours a week. A tokenized share changes hands in all 168, with no official price behind it for most of them.</p>
+        <p>Sell on a Saturday and one side of the trade is always guessing where Monday opens. The one who guesses wrong pays for it.</p>
+      </div>
+      <figure class="week">
+        <div id="week" role="img" aria-label="A week in half-hour blocks: NYSE is open for 32.5 of 168 hours"></div>
+        <figcaption><span class="k open"></span>NYSE open <span class="k shut"></span>NYSE closed, tokens still trading <span class="k here"></span>Now</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="gaps" data-p="2" data-dim="0.72" data-wash="0">
+    <div class="in">
+      <div class="head"><h2 id="gapTitle">On November 23, NVDA opened 33% above its Friday close.</h2>
+        <p>Every bar is one opening: how far the stock jumped between the closing bell and the next one, over two years.</p></div>
+      <div class="chartbar"><div class="tabs" id="tickers" role="tablist" aria-label="Stock"></div><label class="sw"><input type="checkbox" id="wkOnly"> Weekends and holidays only</label></div>
+      <figure class="chart"><canvas id="gapc" tabindex="0" aria-label="Chart of opening gaps"></canvas><div class="tip" id="tip" hidden></div></figure>
+      <dl class="facts" id="gapFacts"></dl>
+      <p class="src">Source: Yahoo Finance daily candles, split-adjusted. On November 23 the first Chainlink round after the bell read $165.75, against a Friday close of $125.50.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="settle" data-p="3" data-dim="0.62" data-wash="0">
+    <div class="in two wide">
+      <div>
+        <h2>Sell on Saturday. Settle on Monday.</h2>
+        <ol class="steps">
+          <li><b>At night</b>Shares and dollars swap at the live Chainlink price. The seller is paid on the spot.</li>
+          <li><b>Both sides post a margin</b>It covers the largest move the desk settles, 8% for most stocks.</li>
+          <li><b>At the bell</b>The side the gap favoured pays the other out of its margin. Both walk away at Monday's price.</li>
+        </ol>
+      </div>
+      <form class="sim" id="sim" aria-label="Settlement simulator">
+        <div class="row"><label for="sStock">Stock</label><select id="sStock"></select></div>
+        <div class="row"><label for="sQty">Shares sold tonight</label><input id="sQty" type="number" min="0.01" step="any" value="10" inputmode="decimal"></div>
+        <div class="row col"><label for="sGap">The next opening <output id="sGapO">−5.0%</output></label><input id="sGap" type="range" min="-20" max="20" step="0.5" value="-5"></div>
+        <div class="row col"><label for="sCover">Share of the gap you settle <output id="sCoverO">100%</output></label><input id="sCover" type="range" min="0" max="100" step="25" value="100"></div>
+        <table>
+          <thead><tr><th></th><th>Seller</th><th>Buyer</th></tr></thead>
+          <tbody>
+            <tr><th>Tonight</th><td id="aS"></td><td id="aB"></td></tr>
+            <tr><th>Margin posted</th><td id="bS"></td><td id="bB"></td></tr>
+            <tr><th>At the bell</th><td id="cS"></td><td id="cB"></td></tr>
+            <tr class="sum"><th>Final price per share</th><td id="dS"></td><td id="dB"></td></tr>
+          </tbody>
+        </table>
+        <p class="say" id="say" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="inter" data-p="3.5" data-dim="0.05" data-wash="0"><p class="when">Monday, 6:30 AM PT</p><h2>The bell rings.</h2></section>
+
+  <!-- DAWN -->
+  <section class="sec dawn" id="price" data-p="4" data-dim="0" data-wash="0.76" data-tone="light">
+    <div class="in two">
+      <div>
+        <h2>Nobody at the desk sets the price.</h2>
+        <p>The opening print is the first Chainlink round after the bell. If the stock moves less than 0.5% in 15 minutes, no round comes and the last one before the bell counts. Anyone can carry it to the contract, which checks it and stores it once.</p>
+        <p>We can't post a price, overrule one, or move a margin. If no price arrives for seven days, both sides can take their margin back.</p>
+        <p><a class="txt" href="/contracts/Vigiles.sol">Read the contract</a></p>
+      </div>
+      <table class="rounds">
+        <caption>NVDA, December 16: the real rounds our contract was tested on</caption>
+        <thead><tr><th>Chainlink round</th><th>Price</th><th>Contract says</th></tr></thead>
+        <tbody>
+          <tr><td>Last one before the bell, 5:29 AM PT</td><td>$121.99</td><td class="no">Refused: too early</td></tr>
+          <tr class="yes"><td>First one after the bell, 6:32 AM PT</td><td>$122.79</td><td>Accepted: opening print</td></tr>
+          <tr><td>The one after that</td><td>$123.51</td><td class="no">Refused: not the first</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PLASTER -->
+  <section class="sec plaster" id="watch" data-p="4" data-dim="0" data-wash="0.94" data-tone="light">
+    <div class="in">
+      <div class="head"><h2>$VIGIL holders stand the watch.</h2>
+        <p>Put $VIGIL on watch and you share 70% of every desk fee, in USDG, in the same transaction as the trade. Join at any hour, for at least one night. You can only leave while NYSE is open: a watchman doesn't walk off at night.</p></div>
+      <div class="flow" role="img" aria-label="Desk fees go into the Watch House. 70 percent goes to holders on watch, 30 percent buys and burns VIGIL.">
+        <div class="src2" style="grid-template-rows:1fr"><div><b>Desk fee</b><span>0.10% of each night trade, half for wallets with enough $VIGIL on watch</span></div></div>
+        <svg viewBox="0 0 300 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 130 H150"/><path class="big" d="M150 130 C220 130 210 70 300 70"/><path d="M150 130 C220 130 210 205 300 205"/></svg>
+        <div class="out2"><div class="w"><b>70%</b><span>to the holders on watch</span></div><div class="f"><b>30%</b><span>to the Pyre, which can only buy $VIGIL and burn it</span></div></div>
+      </div>
+      <p class="fine big" style="margin-top:34px;max-width:64ch">The creator fee of $VIGIL trades on Pons is separate. It goes to the team's wallet in ETH, and no contract splits it. Buybacks the team makes are listed on the desk page with their transactions.</p>
+    </div>
+  </section>
+
+  <section class="sec plaster" id="limits" data-p="4" data-dim="0" data-wash="1" data-tone="light">
+    <div class="in two">
+      <div><h2>Where the watch ends</h2><p>Read this before you trade.</p></div>
+      <div class="qa">
+        <details><summary>What happens if the gap is bigger than the collar?</summary><p>The desk settles up to the collar and no further. In two years NVDA passed 8% on 3 of 500 openings. Past that point the night price stands for the remainder, and you carry it.</p></details>
+        <details><summary>How fresh is the night price?</summary><p>The Chainlink feed updates when the price moves 0.5%, and at least once a day. It can sit up to about half a percent away from the last trade elsewhere.</p></details>
+        <details><summary>Who can change the rules?</summary><p>The owner can list a stock, pause new trades, and set the fee up to a fixed cap of 0.30%. It can't change a listed stock's price feeds or collar, and can't touch a trade that's open.</p></details>
+        <details><summary>Which stocks are on the desk?</summary><p>NVDA, TSLA, GOOGL and SNDK: the ones with a Chainlink feed that also runs on weekends.</p></details>
+        <details><summary>Has it been audited?</summary><p>No. The contracts pass our own tests, including attempts to cheat the opening print, and a full trade simulated on mainnet with real NVDA and USDG. That isn't an audit. Keep amounts small.</p></details>
+        <details><summary>Will there always be someone to trade with?</summary><p>No. The desk matches people; it doesn't hold a pool. You need a quote on the other side, or you post your own and wait.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="plaster" data-p="4" data-dim="0" data-wash="1" data-tone="light">
+    <div class="in foot">
+      <p>In 6 AD, Augustus gave Rome a night watch, the vigiles. They carried torches and buckets and kept the city from burning while it slept.</p>
+      <div class="links"><a href="/desk.html">Desk</a><a href="/docs.html">Docs</a><a href="/proof">Proof</a><a href="/contracts/Vigiles.sol">Contract</a><!--live:code--><!--/live--><a id="xlink" href="#" hidden>X</a></div>
+      <small>Vigiles is not affiliated with Robinhood, Chainlink, NYSE, Pons or any company whose stock is named here. Tokenized stocks may not be available to you where you live. Nothing here is investment advice.</small>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/fresco.js"></script>
+<script src="/hero.js"></script>
+<script src="/page.js"></script>
+</body>
+</html>

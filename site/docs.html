@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Vigiles</title>
+<meta name="description" content="How a Vigiles trade works, where every price comes from, what the owner can do, and the contract addresses.">
+<meta name="theme-color" content="#e6d9c0">
+<link rel="canonical" href="https://vigiles.trade/docs.html">
+<link rel="icon" href="/assets/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.docs{display:grid;grid-template-columns:200px minmax(0,700px);gap:clamp(36px,7vw,120px);max-width:1180px;margin:0 auto;padding:140px var(--pad) 12vh}
+.docs aside{position:sticky;top:120px;align-self:start;display:grid;gap:2px}.docs aside a{text-decoration:none;padding:7px 0;color:var(--fg2)}.docs aside a:hover{color:var(--earth)}
+.docs h1{position:static;display:block;height:auto;font-size:clamp(46px,6vw,84px);line-height:1;color:var(--umber);text-shadow:none;margin-bottom:22px}
+.docs h2{font-size:clamp(27px,2.6vw,36px);margin:64px 0 16px;scroll-margin-top:110px}.docs p,.docs li{max-width:66ch}.docs p+p,.docs ol+p,.docs ul+p,.docs ul,.docs ol{margin-top:14px}.docs ul,.docs ol{padding-left:22px}.docs li+li{margin-top:8px}
+.docs code{font:15.5px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.docs table{font-size:17px}.docs td:last-child{padding-right:0}
+@media (max-width:860px){.docs{grid-template-columns:minmax(0,1fr);padding-top:110px}.docs aside{display:none}}
+</style>
+</head>
+<body class="past light">
+<canvas id="fresco" aria-hidden="true"></canvas><div id="fallback" aria-hidden="true"></div><canvas id="embers" aria-hidden="true"></canvas>
+<header class="bar"><a class="mark" href="/" aria-label="Vigiles, home">VIGILES</a><nav aria-label="Main"><a href="/#night">The night</a><a href="/#settle">How it settles</a><a href="/#watch">$VIGIL</a><a href="/#limits">Limits</a></nav><a class="btn small" href="/desk.html">Open the desk</a></header>
+<main class="docs" data-p="4" data-dim="0" data-wash="0.97">
+<aside aria-label="On this page"><a href="#trade">One trade, with numbers</a><a href="#prices">Where prices come from</a><a href="#offers">Posting an offer</a><a href="#watch">The watch</a><a href="#pyre">The Pyre</a><a href="#owner">What the owner can do</a><a href="#wrong">When things go wrong</a><a href="#addresses">Addresses</a><a href="#api">API</a></aside>
+<article>
+<h1>Docs</h1>
+<p>Vigiles is a desk where two people trade a tokenized stock while NYSE is closed. Shares and dollars move at once. The jump to the next opening price is settled between them when the bell rings.</p>
+
+<h2 id="trade">One trade, with numbers</h2>
+<p>It is Saturday. NVDA is at $128.16 on Chainlink. Alice sells Bob 4 shares and they settle all of the gap.</p>
+<ol>
+<li>Bob pays Alice $512.64 and receives 4 NVDA. Both happen in one transaction.</li>
+<li>Each of them posts a margin of $41.01, which is 8% of the trade. Bob, who took the offer, pays a fee of $0.51.</li>
+<li>On Monday NVDA opens at $121.75, which is 5% lower. Alice sold too high, so $25.63 of her margin goes to Bob. The rest of both margins goes back.</li>
+</ol>
+<p>Bob ends up having paid $121.75 a share, and Alice ends up having sold at $121.75. Had NVDA opened higher, Bob would have paid Alice.</p>
+
+<h2 id="prices">Where prices come from</h2>
+<p><b>At night</b> the desk reads Chainlink's round-the-clock feed for the stock. The feed updates when the price moves 0.5%, and at least once a day. The contract refuses a price older than 25 hours, and refuses to trade while the stock token is paused for a split or dividend.</p>
+<p><b>At the bell</b> the price is the first Chainlink round published at or after the opening time. Anyone can show that round to the contract. It accepts only a round whose predecessor came before the bell, so a later and better price can't be picked. Once stored, it never changes.</p>
+<p>The feed only writes a round when the price moves 0.5%. If none comes in the first 15 minutes, the stock opened within 0.5% of the last round before the bell, and that round is the opening price.</p>
+<p>The first round usually arrives one or two minutes after the open. It can differ slightly from the opening price your broker shows.</p>
+<p>Opening hours, daylight saving, holidays and half days are written into the contract through 2028. A closure NYSE announces at the last minute is not in there; on such a day trades settle at the first Chainlink round after 6:30 AM PT.</p>
+
+<h2 id="offers">Posting an offer</h2>
+<p>An offer doesn't lock your tokens. They stay in your wallet, and the desk takes them when somebody accepts. You choose:</p>
+<ul>
+<li>how many shares, and whether you buy or sell;</li>
+<li>your price, as a percentage above or below Chainlink;</li>
+<li>a limit: the lowest price you sell at, or the highest you pay. The offer closes by itself while the price is past it;</li>
+<li>how much of the gap to settle: all, half or none;</li>
+<li>how long the offer stays open.</li>
+</ul>
+<p>New trades stop 10 minutes before the opening bell. If you move your tokens or your approval away, the offer disappears from the desk.</p>
+
+<h2 id="watch">The watch</h2>
+<p>Put $VIGIL on watch and you share 70% of every desk fee, in USDG. It arrives in the same transaction as the trade. Your share follows how much you have on watch. Claim at any hour. While nobody is on watch, all of the desk fees go to the Pyre.</p>
+<p>The creator fee of $VIGIL trades on Pons is not part of this. It goes to the team's wallet in ETH, and the team decides what to do with it.</p>
+<p>You can join at any hour. You stay for at least 12 hours, and you can only leave during NYSE hours.</p>
+
+<h2 id="pyre">The Pyre</h2>
+<p>The other 30% goes to a contract with one exit: it swaps the USDG to ETH, buys $VIGIL on its own pool and sends it to <code>0x…dEaD</code>, all in one transaction. The team's wallet picks the moment. If it is silent for a week, anyone can light up to $100 of it.</p>
+<p>Anyone can also pay for a buyback with their own ETH through the same contract. That $VIGIL is burned in the same transaction.</p>
+
+<h2 id="owner">What the owner can do</h2>
+<p>The owner can list another stock and choose its feeds, pause new trades in one, set the fee between 0 and 0.30%, and hand the role to another wallet, which has to accept it. The feeds of every listed stock can be read on the contract, so check them before you trade a new one. The owner can't change the feeds or the collar of a listed stock, touch an open trade, move a margin, or take $VIGIL or USDG out of any contract. The same wallet launches the token, receives its creator fees, and chooses when the Pyre burns, up to $1,000 an hour. It can pass that last job to another wallet.</p>
+<p>Trades don't need us to settle. The buyer, the seller or anyone else can do it after the bell.</p>
+
+<h2 id="wrong">When things go wrong</h2>
+<ul>
+<li><b>The gap is larger than the collar.</b> The desk settles 8% (15% for SNDK). You carry the rest.</li>
+<li><b>No opening price arrives for seven days.</b> The buyer or the seller can return both margins. The night price stands. This could happen if Chainlink replaces the feed right at the bell.</li>
+<li><b>One side's wallet is frozen by the dollar issuer.</b> The other side is still paid. The frozen amount waits in the contract.</li>
+<li><b>Our server is down.</b> The contracts keep working. Anyone can settle a trade directly.</li>
+</ul>
+<p>The contracts have not been audited by an outside firm. Keep amounts small.</p>
+
+<h2 id="addresses">Addresses</h2>
+<table><tbody id="addr"><!--live:addr--><tr><td>Network</td><td>Robinhood Chain, chain ID 4663</td></tr><!--/live--></tbody></table>
+<p><a class="txt" href="/proof">See every claim checked</a> · <a class="txt" href="/contracts/Vigiles.sol">Read the source</a></p>
+
+<h2 id="api">API</h2>
+<table><tbody>
+<tr><td><code>GET /api/state</code></td><td>Clock, prices, contracts, totals</td></tr>
+<tr><td><code>GET /api/desk</code></td><td>Open offers and the latest trades</td></tr>
+<tr><td><code>GET /api/print?m=0&amp;o=…</code></td><td>The opening print of market <code>m</code> for the bell at unix time <code>o</code></td></tr>
+<tr><td><code>GET /proof.json</code></td><td>Every claim on this site with its evidence</td></tr>
+<tr><td><code>GET /api/burns</code></td><td>Buybacks and burns made by the owner</td></tr>
+</tbody></table>
+</article>
+</main>
+<script src="/fresco.js"></script>
+<script src="/docs.js"></script>
+</body>
+</html>
