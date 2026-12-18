@@ -1,0 +1,4 @@
+node_modules/
+test/dev/
+test/out.json
+*.env
