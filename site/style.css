@@ -151,3 +151,11 @@ summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flare{animation:none}.flow path{transition:none;stroke-dashoffset:0}}
 .stat{margin-top:18px;font-size:17px}.stat .txt{font-weight:500;color:inherit}
+/* 2026-12-18 polish: solid bar once past the hero, so text never runs under the menu */
+.past .bar::before{inset:0;background:rgba(16,11,8,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(245,233,210,.1)}
+.light.past .bar::before,.light .past .bar::before{background:rgba(234,220,196,.9);box-shadow:0 1px 0 rgba(60,40,25,.14)}
+/* plaster sections: no empty half screens between them */
+.sec.plaster{min-height:auto;padding:13vh var(--pad)}
+#watch.sec{padding-bottom:6vh}#limits.sec{padding-top:8vh}
+footer.plaster{padding-top:6vh}
+.foot{padding-top:5vh}

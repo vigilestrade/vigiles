@@ -156,7 +156,7 @@
         <details><summary>How fresh is the night price?</summary><p>The Chainlink feed updates when the price moves 0.5%, and at least once a day. It can sit up to about half a percent away from the last trade elsewhere.</p></details>
         <details><summary>Who can change the rules?</summary><p>The owner can list a stock, pause new trades, and set the fee up to a fixed cap of 0.30%. It can't change a listed stock's price feeds or collar, and can't touch a trade that's open.</p></details>
         <details><summary>Which stocks are on the desk?</summary><p>NVDA, TSLA, GOOGL and SNDK: the ones with a Chainlink feed that also runs on weekends.</p></details>
-        <details><summary>Has it been audited?</summary><p>No. The contracts pass our own tests, including attempts to cheat the opening print, and a full trade simulated on mainnet with real NVDA and USDG. That isn't an audit. Keep amounts small.</p></details>
+        <details><summary>Has it been audited?</summary><p>Not by an outside firm. The contracts pass <a href="https://github.com/vigilestrade/vigiles/blob/main/test/desk.test.cjs" rel="noopener">our own tests</a>, including attempts to cheat the opening print, and <a href="https://github.com/vigilestrade/vigiles/blob/main/test/main.cjs" rel="noopener">a full trade simulated on mainnet</a> with real NVDA and USDG. Our internal review and its tool results are in <a href="https://github.com/vigilestrade/vigiles/blob/main/AUDIT.md" rel="noopener">AUDIT.md</a>. Keep amounts small.</p></details>
         <details><summary>Will there always be someone to trade with?</summary><p>No. The desk matches people; it doesn't hold a pool. You need a quote on the other side, or you post your own and wait.</p></details>
       </div>
     </div>
