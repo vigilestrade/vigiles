@@ -159,3 +159,6 @@ summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:
 #watch.sec{padding-bottom:6vh}#limits.sec{padding-top:8vh}
 footer.plaster{padding-top:6vh}
 .foot{padding-top:5vh}
+.links{flex-wrap:wrap;gap:4px 26px}
+main>footer{grid-column:1/-1;padding:0}main>footer .foot{padding:6vh 0 2vh}
+.proof+footer,.proof~footer{max-width:900px;margin:0 auto;padding:0 var(--pad)}
